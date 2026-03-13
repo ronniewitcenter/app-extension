@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movie_app/router.dart';
 import 'package:movie_app/states/movie/movie.state.dart';
+import 'package:movie_app/theme.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -22,7 +23,7 @@ class MovieApp extends StatelessWidget {
     return MaterialApp.router(
       routerConfig: router,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.amber)),
+      theme: buildMovieAppTheme(),
     );
   }
 }
