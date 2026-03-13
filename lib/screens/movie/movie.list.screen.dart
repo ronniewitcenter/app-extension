@@ -6,6 +6,7 @@ import 'package:movie_app/screens/movie/movie.add.screen.dart';
 import 'package:movie_app/screens/movie/movie.view.screen.dart';
 import 'package:movie_app/states/movie/movie.state.dart';
 import 'package:movie_app/widgets/movie/card/movie.card.dart';
+import 'package:movie_app/widgets/movie/empty/movie.empty.dart';
 
 class MovieScreen extends StatelessWidget {
   static const String routeName = '/';
@@ -44,30 +45,7 @@ class MovieScreen extends StatelessWidget {
      builder: (context, movies, child) {
        // Empty state
        if(movies.isEmpty) {
-         return Center(
-           child: Column(
-             mainAxisAlignment: MainAxisAlignment.center,
-             children: [
-               Icon(
-                 Icons.movie_outlined,
-                 size: 80,
-                 color: Theme.of(context).colorScheme.onSurfaceVariant,
-               ),
-               const SizedBox(height: 16),
-               Text(
-                 'No movies yet',
-                 style: Theme.of(context).textTheme.headlineSmall,
-               ),
-               const SizedBox(height: 8),
-               Text(
-                 'Add your first movie to get started',
-                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                   color: Theme.of(context).colorScheme.onSurfaceVariant,
-                 ),
-               ),
-             ],
-           ),
-         );
+         return const MovieEmpty();
        }
 
        return ListView.builder(

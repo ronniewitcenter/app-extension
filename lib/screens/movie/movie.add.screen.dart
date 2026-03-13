@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import 'package:movie_app/services/movie/movie.service.dart';
 import 'package:movie_app/states/movie/movie.state.dart';
 import 'package:movie_app/utils/upload_image.util.dart';
@@ -23,12 +24,31 @@ class _MovieAddScreenState extends State<MovieAddScreen> {
   late TextEditingController titleController;
   DateTime? selectedDate;
   String? selectedImagePath;
+  String contentType = 'image/jpeg';
   bool isLoading = false;
 
   @override
   void initState() {
     super.initState();
     titleController = TextEditingController();
+    _handleSharedMedia();
+  }
+
+  void _handleSharedMedia() {
+    // Check if app was launched from share intent
+    ReceiveSharingIntent.instance.getInitialMedia().then((files) {
+      if (files.isNotEmpty && files[0].path.isNotEmpty) {
+        _loadSharedImage(files[0]);
+      }
+      ReceiveSharingIntent.instance.reset();
+    });
+  }
+
+  void _loadSharedImage(SharedMediaFile file) {
+    setState(() {
+      selectedImagePath = file.path;
+      contentType = file.mimeType ?? 'image/jpeg';
+    });
   }
 
   @override
@@ -43,7 +63,24 @@ class _MovieAddScreenState extends State<MovieAddScreen> {
       source: ImageSource.gallery,
     );
     if (image != null) {
-      setState(() => selectedImagePath = image.path);
+      setState(() {
+        selectedImagePath = image.path;
+        contentType = _getMimeType(image.path);
+      });
+    }
+  }
+
+  String _getMimeType(String filePath) {
+    final ext = filePath.toLowerCase().split('.').last;
+    switch (ext) {
+      case 'png':
+        return 'image/png';
+      case 'gif':
+        return 'image/gif';
+      case 'webp':
+        return 'image/webp';
+      default:
+        return 'image/jpeg';
     }
   }
 
@@ -82,6 +119,7 @@ class _MovieAddScreenState extends State<MovieAddScreen> {
         title: titleController.text,
         imageUrl: savedImagePath,
         releaseDate: selectedDate!,
+        contentType: contentType,
       );
 
       if (mounted) {

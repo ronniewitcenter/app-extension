@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-ThemeData buildMovieAppTheme() {
+ThemeData myMovieAppTheme() {
   final colorScheme = ColorScheme.fromSeed(
-    seedColor: Colors.amber,
+    seedColor: Colors.red,
     brightness: Brightness.light,
   );
 

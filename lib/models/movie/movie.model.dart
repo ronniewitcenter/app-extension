@@ -6,6 +6,7 @@ class Movie {
   final String imageUrl;
   final DateTime releaseDate;
   final bool liked;
+  final String contentType;
 
   Movie(
     {
@@ -14,6 +15,7 @@ class Movie {
       required this.imageUrl,
       required this.releaseDate,
       this.liked = false,
+      this.contentType = 'image/jpeg',
     }
   );
 
@@ -24,6 +26,7 @@ class Movie {
       imageUrl: map['image_url'],
       releaseDate: DateTime.parse(map['release_date']),
       liked: (map['liked'] as int?) == 1 ? true : false,
+      contentType: (map['content_type'] as String?) ?? 'image/jpeg',
     );
   }
 
@@ -34,6 +37,7 @@ class Movie {
       'image_url': this.imageUrl,
       'release_date':this.releaseDate,
       'liked': liked ? 1 : 0,
+      'content_type': contentType,
     };
   }
 }

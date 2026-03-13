@@ -20,14 +20,17 @@ class DBHelper {
   Database _initDB() {
     final path = join(Directory.systemTemp.path, 'app.db');
     final db = sqlite3.open(path);
-
     db.execute('''
-      CREATE TABLE IF NOT EXISTS movies (
+      DROP TABLE IF EXISTS movies
+    ''');
+    db.execute('''
+      CREATE TABLE movies (
         id    INTEGER PRIMARY KEY AUTOINCREMENT,
         title  TEXT NOT NULL,
         image_url TEXT NOT NULL,
         release_date TEXT NOT NULL,
-        liked INTEGER DEFAULT 0
+        liked INTEGER DEFAULT 0,
+        content_type TEXT DEFAULT 'image/jpeg'
       )
     ''');
     debugPrint('movies table created');
@@ -36,11 +39,11 @@ class DBHelper {
   }
 
   // ── Create ────────────────────────────────────────────
-  void create(String title, String imageUrl, DateTime releaseDate) {
+  void create(String title, String imageUrl, DateTime releaseDate, {String contentType = 'image/jpeg'}) {
     final dateString = releaseDate.toIso8601String().split('T').first;
     database.execute(
-      'INSERT INTO movies (title, image_url, release_date) VALUES (?, ?, ?)',
-      [title, imageUrl, dateString],
+      'INSERT INTO movies (title, image_url, release_date, content_type) VALUES (?, ?, ?, ?)',
+      [title, imageUrl, dateString, contentType],
     );
     debugPrint('new movie inserted ');
   }

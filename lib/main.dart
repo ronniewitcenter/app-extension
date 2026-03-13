@@ -23,7 +23,7 @@ class MovieApp extends StatelessWidget {
     return MaterialApp.router(
       routerConfig: router,
       debugShowCheckedModeBanner: false,
-      theme: buildMovieAppTheme(),
+      theme: myMovieAppTheme(),
     );
   }
 }

@@ -14,7 +14,7 @@ class MovieRepository {
   ///parameters: [Movie]
   ///returns: void
   void create(Movie movie){
-    _dbHelper.create(movie.title, movie.imageUrl, movie.releaseDate);
+    _dbHelper.create(movie.title, movie.imageUrl, movie.releaseDate, contentType: movie.contentType);
   }
 
   ///Reads all movies
@@ -27,6 +27,7 @@ class MovieRepository {
       imageUrl: row['image_url'] as String,
       releaseDate: DateTime.parse(row['release_date'] as String),
       liked: (row['liked'] as int?) == 1 ? true : false,
+      contentType: (row['content_type'] as String?) ?? 'image/jpeg',
     )).toList();
   }
 

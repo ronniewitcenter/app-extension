@@ -9,10 +9,10 @@ class MovieService {
   final _movieRepository = MovieRepository.instance;
 
   ///add new movie
-  ///parameters: [String] title, [String] imageUrl, [DateTime] releaseDate
+  ///parameters: [String] title, [String] imageUrl, [DateTime] releaseDate, [String] contentType
   ///returns: void
-  void addMovie({required String title, required String imageUrl, required DateTime releaseDate}) {
-    _movieRepository.create(Movie(title: title, imageUrl: imageUrl, releaseDate: releaseDate));
+  void addMovie({required String title, required String imageUrl, required DateTime releaseDate, String contentType = 'image/jpeg'}) {
+    _movieRepository.create(Movie(title: title, imageUrl: imageUrl, releaseDate: releaseDate, contentType: contentType));
   }
 
   ///Get all movies
