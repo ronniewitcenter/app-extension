@@ -1,5 +1,6 @@
 import 'package:movie_app/models/movie/movie.model.dart';
 import 'package:movie_app/utils/db.util.dart';
+import 'package:movie_app/utils/upload_image.util.dart';
 
 class MovieRepository {
   MovieRepository._();
@@ -7,7 +8,7 @@ class MovieRepository {
   static MovieRepository get instance => _instance;
 
   final _dbHelper = DBHelper.instance;
-
+  final _imageManager = ImageManager.instance;
 
   ///Inserts a new movie object
   ///parameters: [Movie]
@@ -15,21 +16,26 @@ class MovieRepository {
   void create(Movie movie){
     _dbHelper.create(movie.title, movie.imageUrl, movie.releaseDate);
   }
-  
+
   ///Reads all movies
   ///returns: [List<Movie>]
   List<Movie> readAll(){
     final rows = _dbHelper.readAll();
     return rows.map((row) => Movie(
-      id: row['id'] as int , 
-      title: row['title'] as String, 
-      imageUrl: row['image_url'] as String, 
+      id: row['id'] as int,
+      title: row['title'] as String,
+      imageUrl: row['image_url'] as String,
       releaseDate: row['release_date'] as DateTime
     )).toList();
   }
 
-
-
-
-
+  ///Deletes a movie and its local image
+  ///parameters: [int] id, [String] imagePath
+  ///returns: void
+  Future<void> delete(int id, String imagePath) async {
+    _dbHelper.delete(id);
+    if (_imageManager.isLocalImage(imagePath)) {
+      await _imageManager.deleteImage(imagePath);
+    }
+  }
 }

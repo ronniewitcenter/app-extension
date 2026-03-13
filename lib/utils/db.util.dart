@@ -36,9 +36,10 @@ class DBHelper {
 
   // ── Create ────────────────────────────────────────────
   void create(String title, String imageUrl, DateTime releaseDate) {
+    final dateString = releaseDate.toIso8601String().split('T').first;
     database.execute(
       'INSERT INTO movies (title, image_url, release_date) VALUES (?, ?, ?)',
-      [title, imageUrl, releaseDate],
+      [title, imageUrl, dateString],
     );
     debugPrint('new movie inserted ');
   }

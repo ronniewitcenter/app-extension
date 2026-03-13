@@ -8,21 +8,23 @@ class MovieService {
 
   final _movieRepository = MovieRepository.instance;
 
-  ///add new movie 
+  ///add new movie
   ///parameters: [String] title, [String] imageUrl, [DateTime] releaseDate
   ///returns: void
   void addMovie({required String title, required String imageUrl, required DateTime releaseDate}) {
-    //We  can add business logic here
-
     _movieRepository.create(Movie(title: title, imageUrl: imageUrl, releaseDate: releaseDate));
   }
 
-  ///
+  ///Get all movies
+  ///returns: [List<Movie>]
   List<Movie> getAllMovies() {
-    //we can add business logic here
-
     return _movieRepository.readAll();
   }
 
-
+  ///Delete a movie and its image
+  ///parameters: [int] id, [String] imagePath
+  ///returns: void
+  Future<void> deleteMovie(int id, String imagePath) async {
+    return await _movieRepository.delete(id, imagePath);
+  }
 }
