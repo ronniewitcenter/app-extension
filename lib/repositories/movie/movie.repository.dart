@@ -25,7 +25,7 @@ class MovieRepository {
       id: row['id'] as int,
       title: row['title'] as String,
       imageUrl: row['image_url'] as String,
-      releaseDate: row['release_date'] as DateTime
+      releaseDate: DateTime.parse(row['release_date'] as String)
     )).toList();
   }
 
