@@ -42,6 +42,34 @@ class MovieScreen extends StatelessWidget {
    return Selector<MovieState, List<Movie>>(
      selector: (context, state) => state.movies,
      builder: (context, movies, child) {
+       // Empty state
+       if(movies.isEmpty) {
+         return Center(
+           child: Column(
+             mainAxisAlignment: MainAxisAlignment.center,
+             children: [
+               Icon(
+                 Icons.movie_outlined,
+                 size: 80,
+                 color: Theme.of(context).colorScheme.onSurfaceVariant,
+               ),
+               const SizedBox(height: 16),
+               Text(
+                 'No movies yet',
+                 style: Theme.of(context).textTheme.headlineSmall,
+               ),
+               const SizedBox(height: 8),
+               Text(
+                 'Add your first movie to get started',
+                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                   color: Theme.of(context).colorScheme.onSurfaceVariant,
+                 ),
+               ),
+             ],
+           ),
+         );
+       }
+
        return ListView.builder(
         itemCount: movies.length,
         itemBuilder: (context, index) => MovieCard(movie: movies[index], onTap: () => MovieViewScreen.push(context, movies[index])),
