@@ -17,7 +17,8 @@
 >-`go_router`
 >-`sqlite3`
 >-`path`
-
+>-`image_picker`
+>-`receive_sharing_intent`
 
 ## Rules
 
