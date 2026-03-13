@@ -1,8 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:movie_app/router.dart';
+import 'package:movie_app/states/movie/movie.state.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(MovieApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => MovieState())
+      ],
+      child: MovieApp(),
+    )
+  );
 }
 
 class MovieApp extends StatelessWidget {
