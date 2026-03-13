@@ -45,6 +45,7 @@ class DBHelper {
 
   // ── Read ──────────────────────────────────────────────
   ResultSet readAll() {
+    debugPrint('read all movies');
     return database.select('SELECT * FROM movies');
   }
 
