@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:movie_app/models/movie/movie.model.dart';
 import 'package:movie_app/screens/movie/movie.list.screen.dart';
+import 'package:movie_app/screens/movie/movie.view.screen.dart';
 // import 'package:movie_app/screens/...';
 
 // ── Global Navigator Key ────────────────────────────
@@ -27,6 +29,11 @@ final router = GoRouter(
       path: MovieScreen.routeName,
       name: MovieScreen.routeName,
       builder: (context, state) => const MovieScreen(),
+    ),    
+    GoRoute(
+      path: MovieViewScreen.routeName,
+      name: MovieViewScreen.routeName,
+      builder: (context, state) => MovieViewScreen(movie: state.extra as Movie),
     ),    
   ],
 );
