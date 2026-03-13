@@ -2,14 +2,13 @@
 
 - This file contains initial context for Claude
 
-## Rules
 
-- Respect existing coding pattern
-- Never use context.watch or consumer
-- Only use selector across the entire project
 
 ## Project Name
 **Movie App**
+
+
+
 
 ## Technology Stack
 **Flutter**
@@ -19,6 +18,13 @@
 >-`sqlite3`
 >-`path`
 
+
+## Rules
+
+- Respect existing coding pattern
+- Never use context.watch or consumer
+- Only use selector across the entire project
+- Use semantics 
 
 ## Project Architecture
 ```bash
