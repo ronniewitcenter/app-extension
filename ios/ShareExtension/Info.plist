@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<string>en</string>
 	<key>CFBundleDisplayName</key>
 	<string>Share</string>
 	<key>CFBundleExecutable</key>
@@ -13,7 +13,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>ShareExtension</string>
 	<key>CFBundlePackageType</key>
 	<string>XPC!</string>
 	<key>CFBundleShortVersionString</key>
@@ -26,21 +26,22 @@
 		<dict>
 			<key>NSExtensionActivationRule</key>
 			<dict>
-				<!-- Accept images -->
 				<key>NSExtensionActivationSupportsImageWithMaxCount</key>
 				<integer>10</integer>
-				<!-- Accept videos -->
 				<key>NSExtensionActivationSupportsVideoWithMaxCount</key>
 				<integer>5</integer>
-				<!-- Accept files -->
 				<key>NSExtensionActivationSupportsFileWithMaxCount</key>
 				<integer>10</integer>
 			</dict>
+			<key>NSExtensionServiceAllowsFineTunedSelection</key>
+			<true/>
 		</dict>
-		<key>NSExtensionMainStoryboard</key>
-		<string>MainInterface</string>
+		<key>NSExtensionPrincipalClass</key>
+		<string>$(PRODUCT_MODULE_NAME).ShareViewController</string>
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.share-services</string>
 	</dict>
+	<key>MinimumOSVersion</key>
+	<string>13.0</string>
 </dict>
 </plist>

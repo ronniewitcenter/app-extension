@@ -2,16 +2,23 @@ import UIKit
 
 class ShareViewController: UIViewController {
 
-    @IBOutlet weak var imageView: UIImageView!
-    private var pendingTasks = 0
     private let dispatchGroup = DispatchGroup()
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        // Set simple background
+        view.backgroundColor = .systemBackground
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            self.processSharedContent()
+        }
+    }
+
+    private func processSharedContent() {
         // Handle shared content
         guard let inputItems = extensionContext?.inputItems as? [NSExtensionItem], !inputItems.isEmpty else {
-            completeRequest()
+            self.completeRequest()
             return
         }
 
@@ -145,7 +152,4 @@ class ShareViewController: UIViewController {
         extensionContext?.completeRequest(returningItems: [], completionHandler: nil)
     }
 
-    @IBAction func done() {
-        completeRequest()
-    }
 }
