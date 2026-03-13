@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'dart:io';
 import 'package:path/path.dart';
@@ -28,6 +29,7 @@ class DBHelper {
         release_date TEXT NOT NULL
       )
     ''');
+    debugPrint('movies table created');
 
     return db;
   }
@@ -38,10 +40,11 @@ class DBHelper {
       'INSERT INTO movies (title, image_url, release_date) VALUES (?, ?, ?)',
       [title, imageUrl, releaseDate],
     );
+    debugPrint('new movie inserted ');
   }
 
   // ── Read ──────────────────────────────────────────────
-  List<Row> readAll() {
+  ResultSet readAll() {
     return database.select('SELECT * FROM movies');
   }
 
