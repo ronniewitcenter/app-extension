@@ -1,0 +1,66 @@
+import 'package:sqlite3/sqlite3.dart';
+import 'dart:io';
+import 'package:path/path.dart';
+
+class DBHelper {
+  DBHelper._();
+  static final DBHelper _instance = DBHelper._();
+  static DBHelper get instance => _instance;
+
+  Database? _db;
+
+  // ── Init ──────────────────────────────────────────────
+   Database get database {
+    if (_db != null) return _db!;
+    _db = _initDB();
+    return _db!;
+  }
+
+  Database _initDB() {
+    final path = join(Directory.systemTemp.path, 'app.db');
+    final db = sqlite3.open(path);
+
+    db.execute('''
+      CREATE TABLE IF NOT EXISTS movies (
+        id    INTEGER PRIMARY KEY AUTOINCREMENT,
+        title  TEXT NOT NULL,
+        image_url TEXT NOT NULL,
+        release_date TEXT NOT NULL
+      )
+    ''');
+
+    return db;
+  }
+
+  // ── Create ────────────────────────────────────────────
+  void create(String title, String imageUrl, DateTime releaseDate) {
+    database.execute(
+      'INSERT INTO movies (title, image_url, release_date) VALUES (?, ?, ?)',
+      [title, imageUrl, releaseDate],
+    );
+  }
+
+  // ── Read ──────────────────────────────────────────────
+  List<Row> readAll() {
+    return database.select('SELECT * FROM movies');
+  }
+
+  // ── Update ────────────────────────────────────────────
+  void update(int id, String title, String imageUrl, String releaseDate) {
+    database.execute(
+      'UPDATE movies SET title = ?, image_url = ?, release_date = ? WHERE id = ?',
+      [title, imageUrl, releaseDate, id],
+    );
+  }
+
+  // ── Delete ────────────────────────────────────────────
+  void delete(int id) {
+    database.execute('DELETE FROM movies WHERE id = ?', [id]);
+  }
+
+  // ── Close (call when done) ────────────────────────────
+  void close() {
+    _db?.close();
+    _db = null;
+  }
+}
