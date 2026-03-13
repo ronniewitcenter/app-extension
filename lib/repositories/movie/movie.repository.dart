@@ -38,4 +38,11 @@ class MovieRepository {
       await _imageManager.deleteImage(imagePath);
     }
   }
+
+  ///Toggle movie like status
+  ///parameters: [int] id, [bool] liked
+  ///returns: void
+  void toggleLike(int id, bool liked) {
+    _dbHelper.toggleLike(id, liked);
+  }
 }

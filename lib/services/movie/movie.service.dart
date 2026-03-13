@@ -27,4 +27,11 @@ class MovieService {
   Future<void> deleteMovie(int id, String imagePath) async {
     return await _movieRepository.delete(id, imagePath);
   }
+
+  ///Toggle movie like status
+  ///parameters: [int] id, [bool] liked
+  ///returns: void
+  void toggleLike(int id, bool liked) {
+    _movieRepository.toggleLike(id, liked);
+  }
 }

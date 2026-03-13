@@ -26,7 +26,8 @@ class DBHelper {
         id    INTEGER PRIMARY KEY AUTOINCREMENT,
         title  TEXT NOT NULL,
         image_url TEXT NOT NULL,
-        release_date TEXT NOT NULL
+        release_date TEXT NOT NULL,
+        liked INTEGER DEFAULT 0
       )
     ''');
     debugPrint('movies table created');
@@ -61,6 +62,14 @@ class DBHelper {
   // ── Delete ────────────────────────────────────────────
   void delete(int id) {
     database.execute('DELETE FROM movies WHERE id = ?', [id]);
+  }
+
+  // ── Toggle Like ────────────────────────────────────────
+  void toggleLike(int id, bool liked) {
+    database.execute(
+      'UPDATE movies SET liked = ? WHERE id = ?',
+      [liked ? 1 : 0, id],
+    );
   }
 
   // ── Close (call when done) ────────────────────────────
