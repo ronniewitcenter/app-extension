@@ -25,7 +25,8 @@ class MovieRepository {
       id: row['id'] as int,
       title: row['title'] as String,
       imageUrl: row['image_url'] as String,
-      releaseDate: DateTime.parse(row['release_date'] as String)
+      releaseDate: DateTime.parse(row['release_date'] as String),
+      liked: (row['liked'] as int?) == 1 ? true : false,
     )).toList();
   }
 

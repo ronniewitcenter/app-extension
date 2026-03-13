@@ -21,20 +21,42 @@ class MovieCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Movie Image
-            Image.file(
-              File(movie.imageUrl),
-              width: double.infinity,
-              height: 200,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Container(
+            // Movie Image with Like Badge
+            Stack(
+              children: [
+                Image.file(
+                  File(movie.imageUrl),
                   width: double.infinity,
                   height: 200,
-                  color: Theme.of(context).colorScheme.surfaceContainer,
-                  child: const Icon(Icons.image_not_supported_outlined),
-                );
-              },
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      width: double.infinity,
+                      height: 200,
+                      color: Theme.of(context).colorScheme.surfaceContainer,
+                      child: const Icon(Icons.image_not_supported_outlined),
+                    );
+                  },
+                ),
+                // Like Badge
+                if (movie.liked)
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.primary,
+                        shape: BoxShape.circle,
+                      ),
+                      padding: const EdgeInsets.all(8),
+                      child: Icon(
+                        Icons.favorite,
+                        color: Theme.of(context).colorScheme.onPrimary,
+                        size: 20,
+                      ),
+                    ),
+                  ),
+              ],
             ),
             // Movie Info
             Padding(
