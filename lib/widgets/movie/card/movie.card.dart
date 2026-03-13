@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:movie_app/models/movie/movie.model.dart';
 
@@ -21,8 +22,8 @@ class MovieCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Movie Image
-            Image.network(
-              movie.imageUrl,
+            Image.file(
+              File(movie.imageUrl),
               width: double.infinity,
               height: 200,
               fit: BoxFit.cover,
